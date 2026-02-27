@@ -12,7 +12,7 @@ app = FastAPI(title="BTC 定投回测引擎 API")
 # 告诉保安：允许大堂（前端网页）的人来后厨点单，不要阻拦 (这叫解决跨域问题 CORS)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], 
+    allow_origins=["*", "https://btc-dca-calculator-psi.vercel.app"], 
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -33,7 +33,7 @@ class CalculateRequest(BaseModel):
     strategyB: Optional[DCAStrategy] = None
     compareLumpSum: bool
 
-# ---------------------------------------------------------
+# CORSMiddleware
 # 核心服务窗口：接收订单并交给后厨处理
 # ---------------------------------------------------------
 @app.post("/api/v1/dca/calculate")
