@@ -1,0 +1,9 @@
+# 忽略前端依赖
+frontend/node_modules/
+
+# 忽略 Python 缓存和虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
