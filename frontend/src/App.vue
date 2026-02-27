@@ -242,7 +242,7 @@ const calculate = async () => {
       requestPayload.strategyB = form.strategyB
     }
 
-    const response = await fetch('http://127.0.0.1:8000/api/v1/dca/calculate', {
+    const response = await fetch('https://btc-dca-calculator-1.onrender.com/api/v1/dca/calculate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(requestPayload) // 发送组装好的包裹
